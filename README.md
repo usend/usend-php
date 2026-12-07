@@ -28,8 +28,8 @@ Methods return the API's JSON as arrays and throw `Usend\UsendException` on fail
 
 - The key defaults to `USEND_API_KEY`; the base URL to `USEND_BASE_URL` or `https://api.usend.et`.
 - Options: `new Usend\Client($key, ['timeout' => 30, 'maxRetries' => 2, 'baseUrl' => '...'])`.
-- Resources: `emails`, `events` (custom events), `automations`, `logs`, `received` (inbound mail), `inboxes` (shared mailboxes), `domains`, `apiKeys`, `templates`, `contacts`, `contactProperties`, `contactImports`,
-  `segments`, `topics`, `audiences`, `broadcasts`, `webhooks`, `suppressions`, `tools`, `oauth`.
+- Resources: `emails`, `logs`, `received` (inbound mail), `inboxes` (shared mailboxes), `domains`, `apiKeys`, `templates`,
+  `webhooks`, `suppressions`, `tools`, `oauth`.
 
 ```php
 $usend->emails->batch([['from' => '...', 'to' => 'a@x.com', 'subject' => 'Hi', 'html' => '...']]);
@@ -41,8 +41,6 @@ $usend->emails->events('email-id');
 $usend->domains->create(['name' => 'acme.com']);
 $usend->domains->verify('domain-id');
 $usend->templates->publish('welcome');
-$usend->contacts->create(['email' => 'ann@example.com', 'first_name' => 'Ann']);
-$usend->broadcasts->send('broadcast-id');
 ```
 
 Pass an idempotency key to make a send safe to repeat:
